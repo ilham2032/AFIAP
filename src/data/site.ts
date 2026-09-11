@@ -30,6 +30,54 @@ export const services = [
   },
 ] as const
 
+export const webDevelopmentPackages = [
+  {
+    id: 'beginner',
+    name: 'Beginner',
+    price: 150,
+    currency: 'AZN',
+    description: 'A focused single-page website to establish your online presence quickly.',
+    features: [
+      '1 page website',
+      'Responsive design for all devices',
+      'Contact form',
+    ],
+    highlighted: false,
+  },
+  {
+    id: 'standard',
+    name: 'Standard',
+    price: 400,
+    currency: 'AZN',
+    description: 'A complete business website with admin tools and professional standard design.',
+    features: [
+      '5–7 pages',
+      'Responsive design for all devices',
+      'Admin panel',
+      'Standard design',
+      'Contact form',
+    ],
+    highlighted: true,
+  },
+  {
+    id: 'premium',
+    name: 'Premium',
+    price: 600,
+    currency: 'AZN',
+    description: 'A full-scale web platform with premium design, integrations, and ongoing support.',
+    features: [
+      '10+ pages',
+      'Responsive design for all devices',
+      'Admin panel',
+      'Premium design',
+      'Contact form',
+      'Technical support',
+      'API integration',
+    ],
+    highlighted: false,
+  },
+] as const
+
 export const servicesIntro =
   'From websites and software to robotics and AI, AFIAP delivers end-to-end technology solutions for businesses and institutions across Azerbaijan and beyond.'
 
@@ -192,12 +240,159 @@ export const testimonials = [
   },
 ] as const
 
-export const team = [
-  { name: 'Alex Rivera', role: 'Founder & CEO', bio: '15+ years leading technology ventures and digital transformation.' },
-  { name: 'Morgan Lee', role: 'CTO', bio: 'Architect of scalable systems across web, robotics, and AI platforms.' },
-  { name: 'Priya Sharma', role: 'Head of Design', bio: 'Crafts polished, user-centered experiences for global brands.' },
-  { name: 'David Okonkwo', role: 'Lead Engineer', bio: 'Full-stack developer specializing in high-performance applications.' },
+export const teamGroups = [
+  {
+    id: 'head-team',
+    title: 'Head Team',
+    description: 'Leadership guiding AFIAP’s vision, strategy, and long-term growth.',
+    members: [
+      {
+        name: 'Ilham Shabanov',
+        role: 'Founder & CEO of AFIAP',
+        bio: 'Leads AFIAP’s mission to deliver professional IT assistance across Azerbaijan and beyond.',
+      },
+      {
+        name: 'Leyla Hasanova',
+        role: 'Chief Technology Officer',
+        bio: 'Sets technical direction across web, robotics, and AI platforms for clients and products.',
+      },
+      {
+        name: 'Orkhan Aliyev',
+        role: 'Chief Operations Officer',
+        bio: 'Oversees operations, partnerships, and delivery excellence across all service lines.',
+      },
+    ],
+  },
+  {
+    id: 'robotics-team',
+    title: 'Robotics Team',
+    description: 'Engineers designing, building, and preparing robots for projects and competitions.',
+    members: [
+      {
+        name: 'Kamran Valiyev',
+        role: 'Robotics Team Lead',
+        bio: 'Leads robot design, prototyping, and preparation for national and international events.',
+      },
+      {
+        name: 'Gunel Abbasova',
+        role: 'Electronics Engineer',
+        bio: 'Works with sensors, motor control, and embedded systems for autonomous robots.',
+      },
+      {
+        name: 'Rustam Jafarov',
+        role: 'Mechanical Engineer',
+        bio: 'Designs chassis, mechanisms, and durable structures for competition robots.',
+      },
+      {
+        name: 'Aysel Karimova',
+        role: 'Robotics Programmer',
+        bio: 'Writes control software and logic for autonomous and semi-autonomous robot systems.',
+      },
+    ],
+  },
+  {
+    id: 'pr-team',
+    title: 'PR Team',
+    description: 'Building AFIAP’s reputation through partnerships, communications, and public presence.',
+    members: [
+      {
+        name: 'Samira Rahimli',
+        role: 'PR Team Lead',
+        bio: 'Leads public relations strategy, brand messaging, and external communications.',
+      },
+      {
+        name: 'Farid Nasirov',
+        role: 'Communications Specialist',
+        bio: 'Crafts press materials, announcements, and messaging for events and partnerships.',
+      },
+      {
+        name: 'Dilara Mammadova',
+        role: 'Partnerships Coordinator',
+        bio: 'Manages institutional partnerships and collaborative outreach initiatives.',
+      },
+    ],
+  },
+  {
+    id: 'hr-team',
+    title: 'HR Team',
+    description: 'Supporting people operations, recruitment, and team development across AFIAP.',
+    members: [
+      {
+        name: 'Sevinj Quliyeva',
+        role: 'HR Manager',
+        bio: 'Manages hiring, onboarding, and employee experience across all departments.',
+      },
+      {
+        name: 'Anar Suleymanov',
+        role: 'Talent Acquisition Specialist',
+        bio: 'Sources and recruits skilled professionals for technical and operational roles.',
+      },
+      {
+        name: 'Nigar Huseynova',
+        role: 'People Operations Specialist',
+        bio: 'Supports internal processes, team engagement, and organizational culture.',
+      },
+    ],
+  },
+  {
+    id: 'it-team',
+    title: 'IT Team',
+    description: 'Building and maintaining websites, software systems, and digital infrastructure.',
+    members: [
+      {
+        name: 'Tural Ismayilov',
+        role: 'IT Team Lead',
+        bio: 'Leads software architecture, delivery quality, and technical project execution.',
+      },
+      {
+        name: 'Emil Guliyev',
+        role: 'Full-Stack Developer',
+        bio: 'Develops frontend and backend systems for client platforms and internal tools.',
+      },
+      {
+        name: 'Nargiz Hasanova',
+        role: 'Frontend Developer',
+        bio: 'Creates responsive, accessible interfaces with modern web technologies.',
+      },
+      {
+        name: 'Elvin Mammadli',
+        role: 'Systems & Support Engineer',
+        bio: 'Maintains infrastructure, deployments, and technical support for AFIAP systems.',
+      },
+    ],
+  },
+  {
+    id: 'media-team',
+    title: 'Media Team',
+    description: 'Creating visual content, social media, and storytelling that represent AFIAP online.',
+    members: [
+      {
+        name: 'Laman Isgandarova',
+        role: 'Media Team Lead',
+        bio: 'Leads content strategy, brand visuals, and multi-channel media campaigns.',
+      },
+      {
+        name: 'Gunay Aliyeva',
+        role: 'Content Creator',
+        bio: 'Produces engaging written and visual content for AFIAP Learn, services, and events.',
+      },
+      {
+        name: 'Rashad Mammadov',
+        role: 'Video & Design Specialist',
+        bio: 'Creates video, graphics, and design assets that strengthen AFIAP’s brand presence.',
+      },
+    ],
+  },
 ] as const
+
+export const teamStats = {
+  teams: teamGroups.length,
+  members: teamGroups.reduce((total, group) => total + group.members.length, 0),
+} as const
+
+export const team = teamGroups.flatMap((group) =>
+  group.members.map((member) => ({ ...member })),
+)
 
 export const faqs = [
   {

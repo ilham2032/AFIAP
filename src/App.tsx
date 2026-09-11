@@ -13,6 +13,8 @@ import Team from './pages/Team'
 import Reviews from './pages/Reviews'
 import Partners from './pages/Partners'
 import BecomePartner from './pages/BecomePartner'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import TermsOfUse from './pages/TermsOfUse'
 import AFIAPLearn from './pages/AFIAPLearn'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
@@ -42,6 +44,8 @@ const App = () => {
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/become-a-partner" element={<BecomePartner />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-use" element={<TermsOfUse />} />
           <Route path="/afiap-learn" element={<AFIAPLearn />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />

@@ -6,6 +6,7 @@ import { useAuth } from '../hooks/useAuth'
 const navItems = [
   { to: '/', end: true, label: 'Home' },
   { to: '/about', label: 'About' },
+  { to: '/team', label: 'Team' },
   { to: '/services', label: 'Services' },
   { to: '/afiap-learn', label: 'AFIAP Learn' },
   { to: '/faq', label: 'FAQ' },

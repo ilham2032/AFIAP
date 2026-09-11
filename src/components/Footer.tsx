@@ -18,6 +18,7 @@ const Footer = () => {
           <h3 className="text-sm font-bold uppercase tracking-wide text-white">Company</h3>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link to="/about" className="hover:text-white">About</Link></li>
+            <li><Link to="/team" className="hover:text-white">Team</Link></li>
             <li><Link to="/business" className="hover:text-white">Business</Link></li>
             <li><Link to="/afiap-learn" className="hover:text-white">AFIAP Learn</Link></li>
           </ul>
@@ -41,8 +42,19 @@ const Footer = () => {
           </ul>
         </div>
       </div>
-      <div className="border-t border-blue-800/40 py-5 text-center text-sm text-blue-400">
-        © {new Date().getFullYear()} AFIAP. All rights reserved.
+      <div className="border-t border-blue-800/40 py-5">
+        <div className="mx-auto flex max-w-[1170px] flex-col items-center justify-center gap-3 px-5 text-sm text-blue-400 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 lg:px-6">
+          <p>© {new Date().getFullYear()} AFIAP. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy-policy" className="hover:text-white transition">
+              Privacy Policy
+            </Link>
+            <span className="text-blue-700" aria-hidden="true">·</span>
+            <Link to="/terms-of-use" className="hover:text-white transition">
+              Terms of Use
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   )
