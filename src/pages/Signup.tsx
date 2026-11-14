@@ -53,7 +53,7 @@ const Signup = () => {
           <p className="text-xs font-bold uppercase tracking-widest text-blue-400">Account</p>
           <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">Sign up</h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-blue-200">
-            Create your AFIAP account to access courses, project tools, and client support.
+            Create your AFIAP account to access project tools and client support.
           </p>
         </div>
       </section>

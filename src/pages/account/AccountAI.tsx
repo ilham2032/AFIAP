@@ -11,7 +11,7 @@ type Message = {
 const starterMessage: Message = {
   id: 1,
   role: 'assistant',
-  text: 'Hello! I am AFIAP AI. Ask me about our services, learning resources, or how to get started with your project.',
+  text: 'Hello! I am AFIAP AI. Ask me about our services or how to get started with your project.',
 }
 
 const AccountAI = () => {

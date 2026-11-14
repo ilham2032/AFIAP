@@ -4,29 +4,38 @@ import { aboutIntro, aboutStory, aboutValues, homeStats, mission } from '../data
 const About = () => {
   return (
     <>
-      <section className="bg-[#0a1628]">
-        <div className="mx-auto max-w-[1170px] px-5 py-14 lg:px-6 lg:py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-400">About us</p>
-          <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">About AFIAP</h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-blue-200">
-            Azerbaijan&apos;s first IT assistance platform — building professional digital products
-            and intelligent systems for businesses and institutions.
+      <section className="border-b border-blue-100 bg-[#f4f7fc]">
+        <div className="mx-auto grid max-w-[1170px] gap-5 px-5 py-10 sm:py-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-12 lg:px-6 lg:py-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Company profile</p>
+            <h1 className="font-display mt-3 text-4xl leading-tight tracking-tight text-[#0a1628] sm:text-5xl">
+              About AFIAP
+            </h1>
+          </div>
+          <p className="max-w-2xl border-l-2 border-blue-700 pl-4 text-base leading-7 text-slate-600 sm:pl-6 sm:text-lg sm:leading-8">
+            A multidisciplinary technology company based in Baku, bringing web development,
+            robotics, AI, and software expertise together.
           </p>
         </div>
       </section>
 
-      <section className="bg-white px-5 py-16 lg:px-6 lg:py-20">
-        <div className="mx-auto grid max-w-[1170px] gap-12 lg:grid-cols-2 lg:items-start">
+      <section className="bg-white px-5 py-14 sm:py-16 lg:px-6 lg:py-20">
+        <div className="mx-auto grid max-w-[1170px] gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Who we are</p>
-            <h2 className="mt-3 text-3xl font-bold text-[#0a1628] sm:text-4xl">
-              Technology built for real business needs
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Our story</p>
+            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#0a1628] sm:text-4xl">
+              Technology built around real needs.
             </h2>
             <p className="mt-5 text-base leading-8 text-slate-600">{aboutIntro}</p>
           </div>
-          <div className="space-y-5">
-            {aboutStory.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)} className="text-base leading-8 text-slate-600">
+          <div className="space-y-5 border-l-2 border-blue-100 pl-5 sm:pl-7">
+            {aboutStory.map((paragraph, index) => (
+              <p
+                key={paragraph.slice(0, 40)}
+                className={`text-base leading-7 text-slate-600 sm:leading-8 ${
+                  index === 0 ? 'font-medium text-slate-700' : ''
+                }`}
+              >
                 {paragraph}
               </p>
             ))}
@@ -34,72 +43,91 @@ const About = () => {
         </div>
       </section>
 
-      <section className="border-y border-blue-100 bg-[#f4f7fc] px-5 py-12 lg:px-6">
-        <div className="mx-auto grid max-w-[1170px] gap-8 sm:grid-cols-3">
+      <section className="bg-[#f4f7fc] px-5 py-12 sm:py-14 lg:px-6">
+        <div className="mx-auto grid max-w-[1170px] grid-cols-1 divide-y divide-blue-100 rounded-2xl border border-blue-100 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {homeStats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <p className="font-display text-4xl text-blue-800">{stat.value}</p>
-              <p className="mt-2 text-sm font-semibold text-slate-700">{stat.label}</p>
+            <div key={stat.label} className="px-6 py-7 text-center sm:px-4 sm:py-8 lg:px-8">
+              <p className="font-display text-4xl text-blue-800 sm:text-5xl">{stat.value}</p>
+              <p className="mt-2 text-sm font-semibold text-slate-600">{stat.label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-white px-5 py-16 lg:px-6 lg:py-20">
-        <div className="mx-auto grid max-w-[1170px] gap-10 lg:grid-cols-2 lg:items-start">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Our mission</p>
-            <h2 className="mt-3 text-3xl font-bold text-[#0a1628]">{mission.title}</h2>
-            <p className="mt-4 leading-7 text-slate-600">{mission.description}</p>
-          </div>
-          <ul className="space-y-3">
-            {mission.points.map((point) => (
-              <li
-                key={point}
-                className="flex gap-3 rounded-xl border border-blue-100 bg-[#f4f7fc] px-5 py-4"
-              >
-                <span className="font-bold text-blue-700">✓</span>
-                <span className="text-sm font-medium leading-6 text-slate-700">{point}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="bg-[#f4f7fc] px-5 py-16 lg:px-6 lg:py-20">
+      <section className="bg-white px-5 py-16 sm:py-20 lg:px-6 lg:py-24">
         <div className="mx-auto max-w-[1170px]">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Our values</p>
-            <h2 className="mt-3 text-3xl font-bold text-[#0a1628] sm:text-4xl">What guides our work</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">
-              These principles shape how we build technology and how we work with every client and partner.
+          <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Our mission</p>
+              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#0a1628] sm:text-4xl">
+                Make meaningful technology accessible.
+              </h2>
+            </div>
+            <p className="text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              {mission.description}
             </p>
           </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {aboutValues.map((value) => (
-              <div
-                key={value.title}
-                className="rounded-xl border border-blue-100 bg-white p-6 shadow-sm"
-              >
-                <h3 className="text-lg font-bold text-[#0a1628]">{value.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{value.description}</p>
-              </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {mission.points.map((point, index) => (
+              <article key={point} className="rounded-2xl border border-blue-100 bg-[#f7f9fc] p-6 sm:p-7">
+                <p className="font-display text-sm text-blue-700">0{index + 1}</p>
+                <h3 className="mt-5 text-lg font-bold leading-7 text-[#0a1628]">{point}</h3>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#0a1628] px-5 py-16 lg:px-6 lg:py-20">
-        <div className="mx-auto max-w-[1170px] text-center">
-          <h2 className="text-2xl font-bold text-white sm:text-3xl">Want to learn more?</h2>
-          <p className="mx-auto mt-4 max-w-lg text-blue-200">
-            Explore our services or get in touch to discuss how AFIAP can support your next project.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link to="/services" className="btn-primary !bg-white !text-blue-900 hover:!bg-blue-50">
+      <section className="bg-[#f4f7fc] px-5 py-16 sm:py-20 lg:px-6 lg:py-24">
+        <div className="mx-auto max-w-[1170px]">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Our values</p>
+            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#0a1628] sm:text-4xl">
+              What guides the way we work.
+            </h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              The principles behind every solution, conversation, and partnership.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:gap-5">
+            {aboutValues.map((value, index) => (
+              <article
+                key={value.title}
+                className="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm sm:p-7"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-800">
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold text-[#0a1628]">{value.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{value.description}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#08172d] px-5 py-16 sm:py-20 lg:px-6">
+        <div className="mx-auto flex max-w-[1170px] flex-col gap-8 rounded-3xl border border-white/10 bg-gradient-to-br from-blue-900/40 to-transparent p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-300">Let&apos;s work together</p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">
+              Ready to move an idea forward?
+            </h2>
+            <p className="mt-4 leading-7 text-blue-100/75">
+              Explore what we do or tell us about the challenge you&apos;re working on.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Link to="/contact" className="btn-primary gap-2 !rounded-xl !px-6">
+              Contact our team <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/services" className="btn-outline-light !rounded-xl !px-6">
               Our services
             </Link>
-            <Link to="/contact" className="btn-outline-light">Contact us</Link>
           </div>
         </div>
       </section>

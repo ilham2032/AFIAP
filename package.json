@@ -8,7 +8,6 @@
     "dev:server": "node server/index.js",
     "dev:client": "vite",
     "build": "tsc -b && vite build",
-    "generate:learn": "node scripts/generateLearnContent.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

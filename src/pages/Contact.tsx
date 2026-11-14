@@ -27,6 +27,27 @@ const contactItems = [
   },
 ]
 
+const contactPeople = [
+  {
+    name: 'Ilham Shabanzade',
+    position: 'CEO and Founder',
+    email: 'ilham@afiap.az',
+    accepting: ['Wednesday', 'Friday'],
+  },
+  {
+    name: 'Banu Isgenderli',
+    position: 'Co-Founder',
+    email:'banu@afiap.az',
+    accepting:['Monday', 'Thursday'],
+  },
+  {
+    name: 'Omar Sultanli',
+    position: 'CTO',
+    email:'omar@afiap.az',
+    accepting:['Monday', 'Thursday'],
+  },
+]
+
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false)
 
@@ -37,65 +58,72 @@ const Contact = () => {
 
   return (
     <>
-      <section className="bg-[#0a1628]">
-        <div className="mx-auto max-w-[1170px] px-5 py-14 lg:px-6 lg:py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-400">Get in touch</p>
-          <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">Contact us</h1>
-          <p className="mt-4 max-w-xl text-base leading-7 text-blue-200">
-            Have a question or ready to start a project? Send us a message and our team will get back to you.
-          </p>
+      <section className="relative isolate overflow-hidden bg-[#08172d]">
+        <div aria-hidden="true" className="absolute -right-32 -top-40 h-80 w-80 rounded-full bg-blue-600/15 blur-3xl" />
+        <div className="relative mx-auto max-w-[1170px] px-5 py-10 sm:py-12 lg:px-6 lg:py-14">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-300">
+              Get in touch
+            </p>
+            <h1 className="font-display mt-2 text-3xl leading-tight tracking-tight text-white sm:text-4xl">
+              Contact AFIAP
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100/80 sm:text-base">
+              Have a question or project in mind? Send us a message and we&apos;ll respond within one business day.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="bg-white px-5 py-16 lg:px-6 lg:py-20">
-        <div className="mx-auto grid max-w-[1170px] gap-12 lg:grid-cols-5 lg:gap-16">
-          <div className="space-y-6 lg:col-span-2">
-            <div>
+      <section className="bg-[#f7f9fc] px-5 py-12 sm:py-16 lg:px-6 lg:py-20">
+        <div className="mx-auto grid max-w-[1170px] gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-10">
+          <aside className="min-w-0 space-y-6">
+            <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-7">
               <h2 className="text-xl font-bold text-[#0a1628]">Contact information</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">{contactInfo.responseTime}</p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                {contactItems.map((item) => (
+                  <div
+                    key={item.label}
+                    className="min-w-0 rounded-xl bg-[#f4f7fc] px-4 py-4 transition-colors hover:bg-blue-50/80 sm:px-5"
+                  >
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-blue-700">{item.label}</p>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="mt-1.5 block break-words text-sm font-semibold leading-6 text-[#0a1628] hover:text-blue-800"
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p className="mt-1.5 break-words text-sm font-semibold leading-6 text-[#0a1628]">{item.value}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-5 rounded-xl border border-blue-100 px-4 py-4 sm:px-5">
+                <p className="text-sm leading-6 text-slate-600">
+                  Prefer reading first?{' '}
+                  <Link to="/faq" className="font-semibold text-blue-800 hover:underline">
+                    Visit our FAQ
+                  </Link>
+                </p>
+              </div>
             </div>
+          </aside>
 
-            <div className="space-y-4">
-              {contactItems.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-blue-100 bg-[#f4f7fc] px-5 py-4"
-                >
-                  <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{item.label}</p>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      className="mt-1 block text-sm font-semibold text-[#0a1628] hover:text-blue-800"
-                    >
-                      {item.value}
-                    </a>
-                  ) : (
-                    <p className="mt-1 text-sm font-semibold text-[#0a1628]">{item.value}</p>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <p className="text-sm text-slate-600">
-              Prefer reading first?{' '}
-              <Link to="/faq" className="font-semibold text-blue-800 hover:underline">
-                Visit our FAQ
-              </Link>
-            </p>
-          </div>
-
-          <div className="lg:col-span-3">
+          <div className="min-w-0">
             {submitted ? (
-              <div className="rounded-2xl border border-blue-100 bg-[#f4f7fc] p-10 text-center">
+              <div className="rounded-2xl border border-blue-100 bg-white p-6 text-center shadow-sm sm:p-10">
                 <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Message sent</p>
-                <h2 className="mt-3 text-2xl font-bold text-[#0a1628]">Thank you for reaching out</h2>
+                <h2 className="mt-3 text-xl font-bold text-[#0a1628] sm:text-2xl">Thank you for reaching out</h2>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
                   We have received your message and will respond as soon as possible.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="btn-primary mt-8"
+                  className="btn-primary mt-8 w-full sm:w-auto"
                 >
                   Send another message
                 </button>
@@ -103,14 +131,14 @@ const Contact = () => {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="rounded-2xl border border-blue-100 bg-white p-8 shadow-sm lg:p-10"
+                className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-8 lg:p-10"
               >
-                <h2 className="text-xl font-bold text-[#0a1628]">Send a message</h2>
+                <h2 className="text-xl font-bold text-[#0a1628] sm:text-2xl">Send us a message</h2>
                 <p className="mt-2 text-sm text-slate-600">
                   Fill in the form below and we will get back to you shortly.
                 </p>
 
-                <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                <div className="mt-7 grid min-w-0 gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-slate-700">
                       Full name
@@ -122,6 +150,7 @@ const Contact = () => {
                       required
                       className={inputClass}
                       placeholder="Your name"
+                      autoComplete="name"
                     />
                   </div>
                   <div>
@@ -135,6 +164,7 @@ const Contact = () => {
                       required
                       className={inputClass}
                       placeholder="you@company.com"
+                      autoComplete="email"
                     />
                   </div>
                 </div>
@@ -162,16 +192,55 @@ const Contact = () => {
                     name="message"
                     rows={6}
                     required
-                    className={`${inputClass} resize-none`}
+                    className={`${inputClass} min-h-36 resize-y`}
                     placeholder="Tell us about your project or question..."
                   />
                 </div>
 
-                <button type="submit" className="btn-primary mt-8 w-full sm:w-auto">
+                <button type="submit" className="btn-primary mt-7 w-full sm:w-auto">
                   Send message
                 </button>
               </form>
             )}
+          </div>
+        </div>
+
+        <div className="mx-auto mt-16 max-w-[1170px] border-t border-slate-200 pt-12 lg:mt-20">
+          <h2 className="text-2xl font-bold text-[#0a1628]">Contact our team</h2>
+          <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[680px] border-collapse text-left">
+                <thead className="bg-[#f4f7fc]">
+                  <tr className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                    <th scope="col" className="px-6 py-4">Name</th>
+                    <th scope="col" className="px-6 py-4">Position</th>
+                    <th scope="col" className="px-6 py-4">Email</th>
+                    <th scope="col" className="px-6 py-4">Accepting</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 bg-white">
+                  {contactPeople.map((person) => (
+                    <tr key={person.email} className="text-sm text-slate-700">
+                      <th scope="row" className="whitespace-nowrap px-6 py-5 font-bold text-[#0a1628]">
+                        {person.name}
+                      </th>
+                      <td className="whitespace-nowrap px-6 py-5">{person.position}</td>
+                      <td className="px-6 py-5">
+                        <a
+                          href={`mailto:${person.email}`}
+                          className="whitespace-nowrap font-semibold text-blue-800 hover:underline"
+                        >
+                          {person.email}
+                        </a>
+                      </td>
+                      <td className="whitespace-nowrap px-6 py-5 font-medium text-[#0a1628]">
+                        {person.accepting.join(' and ')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

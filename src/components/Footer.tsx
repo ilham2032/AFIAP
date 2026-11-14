@@ -19,8 +19,7 @@ const Footer = () => {
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link to="/about" className="hover:text-white">About</Link></li>
             <li><Link to="/team" className="hover:text-white">Team</Link></li>
-            <li><Link to="/business" className="hover:text-white">Business</Link></li>
-            <li><Link to="/afiap-learn" className="hover:text-white">AFIAP Learn</Link></li>
+            <li><Link to="/news" className="hover:text-white">News</Link></li>
           </ul>
         </div>
         <div>
@@ -38,7 +37,6 @@ const Footer = () => {
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link to="/contact" className="hover:text-white">Contact us</Link></li>
             <li><Link to="/faq" className="hover:text-white">FAQ</Link></li>
-            <li><Link to="/login" className="hover:text-white">Login</Link></li>
           </ul>
         </div>
       </div>

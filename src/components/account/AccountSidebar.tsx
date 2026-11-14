@@ -10,7 +10,6 @@ const sidebarLinkClass = ({ isActive }: { isActive: boolean }) =>
 
 const accountLinks = [
   { to: '/account/services', label: 'Services' },
-  { to: '/account/learn', label: 'AFIAP Learn' },
   { to: '/account/contact', label: 'Contact AFIAP' },
   { to: '/account/ai', label: 'AFIAP AI' },
   { to: '/account/settings', label: 'Settings' },
@@ -28,7 +27,7 @@ const AccountSidebar = () => {
   return (
     <aside className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm lg:sticky lg:top-24 lg:p-6">
       <div className="border-b border-blue-100 pb-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Account center</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Account</p>
         <h2 className="mt-2 text-lg font-bold text-[#0a1628]">
           {user?.name} {user?.surname}
         </h2>

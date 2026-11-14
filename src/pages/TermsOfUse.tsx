@@ -11,7 +11,7 @@ const sections: LegalSection[] = [
   {
     title: 'Agreement to terms',
     paragraphs: [
-      'These Terms of Use ("Terms") govern your access to and use of the AFIAP website, account center, AFIAP Learn, and related services (collectively, the "Services") operated by AFIAP.',
+      'These Terms of Use ("Terms") govern your access to and use of the AFIAP website, account center, and related services (collectively, the "Services") operated by AFIAP.',
       'By using our Services, you agree to these Terms and our Privacy Policy. If you do not agree, you must not use the Services.',
     ],
   },
@@ -35,16 +35,9 @@ const sections: LegalSection[] = [
       'Violate any applicable law or regulation in Azerbaijan or your jurisdiction.',
       'Attempt to gain unauthorized access to systems, accounts, or data.',
       'Upload malware, spam, or content that is harmful, abusive, or infringing.',
-      'Copy, scrape, or redistribute course materials or proprietary content without permission.',
+      'Copy, scrape, or redistribute proprietary content without permission.',
       'Impersonate another person or misrepresent your affiliation with an organization.',
       'Interfere with the proper functioning or security of the Services.',
-    ],
-  },
-  {
-    title: 'AFIAP Learn and educational content',
-    paragraphs: [
-      'Course materials, quizzes, and learning content on AFIAP Learn are provided for personal and educational use. You may not reproduce, sell, or commercially distribute this content without written permission from AFIAP.',
-      'We strive for accuracy in educational materials but do not guarantee that content is complete or suitable for every professional certification or regulatory requirement.',
     ],
   },
   {
@@ -63,7 +56,7 @@ const sections: LegalSection[] = [
   {
     title: 'Intellectual property',
     paragraphs: [
-      'The AFIAP name, logo, website design, software, course content, and other materials are owned by AFIAP or its licensors and are protected by copyright and other intellectual property laws. You receive a limited, non-exclusive license to use the Services for their intended purpose.',
+      'The AFIAP name, logo, website design, software, and other materials are owned by AFIAP or its licensors and are protected by copyright and other intellectual property laws. You receive a limited, non-exclusive license to use the Services for their intended purpose.',
     ],
   },
   {

@@ -11,7 +11,7 @@ const sections: LegalSection[] = [
   {
     title: 'Introduction',
     paragraphs: [
-      'AFIAP ("we", "us", or "our") operates the AFIAP website and related services, including AFIAP Learn, account features, and partner programs. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use our platform.',
+      'AFIAP ("we", "us", or "our") operates the AFIAP website and related services, including account features and partner programs. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use our platform.',
       'By accessing or using our services, you agree to the practices described in this policy. If you do not agree, please do not use our website or services.',
     ],
   },
@@ -29,7 +29,7 @@ const sections: LegalSection[] = [
     title: 'How we use your information',
     paragraphs: ['We use collected information to:'],
     bullets: [
-      'Provide, maintain, and improve our website, services, and educational content.',
+      'Provide, maintain, and improve our website and services.',
       'Create and manage user accounts and authenticate access to the account center.',
       'Respond to inquiries, support requests, and partner applications.',
       'Send service-related communications, such as account updates or responses to your messages.',
