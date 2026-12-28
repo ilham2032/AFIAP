@@ -9,11 +9,6 @@ const inputClass =
 
 const contactItems = [
   {
-    label: 'Email',
-    value: contactInfo.email,
-    href: `mailto:${contactInfo.email}`,
-  },
-  {
     label: 'Phone',
     value: contactInfo.phone,
     href: `tel:${contactInfo.phone.replace(/\s/g, '')}`,
@@ -25,27 +20,6 @@ const contactItems = [
   {
     label: 'Working hours',
     value: contactInfo.hours,
-  },
-]
-
-const contactPeople = [
-  {
-    name: 'Ilham Shabanzade',
-    position: 'CEO and Founder',
-    email: 'ilham@afiap.az',
-    accepting: ['Wednesday', 'Friday'],
-  },
-  {
-    name: 'Banu Isgenderli',
-    position: 'Co-Founder',
-    email:'banu@afiap.az',
-    accepting:['Monday', 'Thursday'],
-  },
-  {
-    name: 'Omar Sultanli',
-    position: 'CTO',
-    email:'omar@afiap.az',
-    accepting:['Monday', 'Thursday'],
   },
 ]
 
@@ -207,44 +181,6 @@ const Contact = () => {
           </div>
         </div>
 
-        <div className="mx-auto mt-16 max-w-[1170px] border-t border-slate-200 pt-12 lg:mt-20">
-          <h2 className="text-2xl font-bold text-[#0a1628]">{t('Contact our team')}</h2>
-          <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[680px] border-collapse text-left">
-                <thead className="bg-[#f4f7fc]">
-                  <tr className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                    <th scope="col" className="px-6 py-4">{t('Name')}</th>
-                    <th scope="col" className="px-6 py-4">{t('Position')}</th>
-                    <th scope="col" className="px-6 py-4">{t('Email')}</th>
-                    <th scope="col" className="px-6 py-4">{t('Accepting')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 bg-white">
-                  {contactPeople.map((person) => (
-                    <tr key={person.email} className="text-sm text-slate-700">
-                      <th scope="row" className="whitespace-nowrap px-6 py-5 font-bold text-[#0a1628]">
-                        {person.name}
-                      </th>
-                      <td className="whitespace-nowrap px-6 py-5">{t(person.position)}</td>
-                      <td className="px-6 py-5">
-                        <a
-                          href={`mailto:${person.email}`}
-                          className="whitespace-nowrap font-semibold text-blue-800 hover:underline"
-                        >
-                          {person.email}
-                        </a>
-                      </td>
-                      <td className="whitespace-nowrap px-6 py-5 font-medium text-[#0a1628]">
-                        {person.accepting.map((day) => t(day)).join(` ${t('and')} `)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
       </section>
     </>
   )
