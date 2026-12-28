@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { services, webDevelopmentPackages } from '../data/site'
 import NotFound from './NotFound'
+import { useLanguage } from '../hooks/useLanguage'
 
 const deliverables = [
   'End-to-end project planning and execution',
@@ -9,6 +10,7 @@ const deliverables = [
 ]
 
 const ServiceDetail = () => {
+  const { t } = useLanguage()
   const { slug } = useParams()
   const service = services.find((item) => item.slug === slug)
   const isWebDevelopment = slug === 'web-development'
@@ -19,32 +21,31 @@ const ServiceDetail = () => {
     <>
       <section className="bg-[#0a1628]">
         <div className="mx-auto max-w-[1170px] px-5 py-14 lg:px-6 lg:py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-400">Service</p>
-          <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">{service.title}</h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-blue-200">{service.description}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-blue-400">{t('Service')}</p>
+          <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">{t(service.title)}</h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-blue-200">{t(service.description)}</p>
         </div>
       </section>
 
       <section className="bg-white px-5 py-16 lg:px-6 lg:py-20">
         <div className="mx-auto grid max-w-[1170px] gap-12 lg:grid-cols-5 lg:gap-16">
           <div className="lg:col-span-3">
-            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Overview</p>
-            <h2 className="mt-3 text-2xl font-bold text-[#0a1628]">About this service</h2>
-            <p className="mt-4 text-base leading-8 text-slate-600">{service.description}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{t('Overview')}</p>
+            <h2 className="mt-3 text-2xl font-bold text-[#0a1628]">{t('About this service')}</h2>
+            <p className="mt-4 text-base leading-8 text-slate-600">{t(service.description)}</p>
             <p className="mt-5 text-base leading-8 text-slate-600">
-              AFIAP works with businesses and institutions to deliver reliable, professional
-              results — from initial consultation through launch and ongoing support.
+              {t('AFIAP works with businesses and institutions to deliver reliable, professional results — from initial consultation through launch and ongoing support.')}
             </p>
           </div>
 
           <div className="lg:col-span-2">
             <div className="rounded-xl border border-blue-100 bg-[#f4f7fc] p-6">
-              <h3 className="text-lg font-bold text-[#0a1628]">What we deliver</h3>
+              <h3 className="text-lg font-bold text-[#0a1628]">{t('What we deliver')}</h3>
               <ul className="mt-4 space-y-3">
                 {deliverables.map((item) => (
                   <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
                     <span className="font-bold text-blue-700">✓</span>
-                    {item}
+                    {t(item)}
                   </li>
                 ))}
               </ul>
@@ -52,10 +53,10 @@ const ServiceDetail = () => {
 
             <div className="mt-6 flex flex-col gap-3">
               <Link to="/contact" className="btn-primary justify-center">
-                Request a quote
+                {t('Request a quote')}
               </Link>
               <Link to="/services" className="btn-outline justify-center">
-                All services
+                {t('All services')}
               </Link>
             </div>
           </div>
@@ -66,11 +67,10 @@ const ServiceDetail = () => {
         <section className="border-t border-blue-100 bg-[#f4f7fc] px-5 py-16 lg:px-6 lg:py-20">
           <div className="mx-auto max-w-[1170px]">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Pricing</p>
-              <h2 className="mt-3 text-3xl font-bold text-[#0a1628] sm:text-4xl">Web development packages</h2>
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{t('Pricing')}</p>
+              <h2 className="mt-3 text-3xl font-bold text-[#0a1628] sm:text-4xl">{t('Web development packages')}</h2>
               <p className="mt-4 text-base leading-7 text-slate-600">
-                Choose the package that fits your business. All plans include responsive design,
-                professional delivery, and a contact form ready for your customers.
+                {t('Choose the package that fits your business. All plans include responsive design, professional delivery, and a contact form ready for your customers.')}
               </p>
             </div>
 
@@ -86,13 +86,13 @@ const ServiceDetail = () => {
                 >
                   {pkg.highlighted && (
                     <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-800 px-4 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                      Most popular
+                      {t('Most popular')}
                     </span>
                   )}
 
                   <div>
-                    <h3 className="text-xl font-bold text-[#0a1628]">{pkg.name}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{pkg.description}</p>
+                    <h3 className="text-xl font-bold text-[#0a1628]">{t(pkg.name)}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{t(pkg.description)}</p>
                   </div>
 
                   <div className="mt-6 border-b border-blue-100 pb-6">
@@ -100,7 +100,7 @@ const ServiceDetail = () => {
                       <span className="font-display text-4xl text-blue-800">{pkg.price}</span>
                       <span className="text-lg font-bold text-blue-800">{pkg.currency}</span>
                     </p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">One-time project price</p>
+                    <p className="mt-1 text-xs font-semibold text-slate-500">{t('One-time project price')}</p>
                   </div>
 
                   <ul className="mt-6 flex-1 space-y-3">
@@ -109,7 +109,7 @@ const ServiceDetail = () => {
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-800">
                           ✓
                         </span>
-                        {feature}
+                        {t(feature)}
                       </li>
                     ))}
                   </ul>
@@ -120,15 +120,14 @@ const ServiceDetail = () => {
                       pkg.highlighted ? 'btn-primary' : 'btn-outline'
                     }`}
                   >
-                    Get started
+                    {t('Get started')}
                   </Link>
                 </article>
               ))}
             </div>
 
             <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-6 text-slate-500">
-              Need something custom outside these packages? Contact us for a tailored quote —
-              we can adjust scope, features, and timeline to match your project.
+              {t('Need something custom outside these packages? Contact us for a tailored quote — we can adjust scope, features, and timeline to match your project.')}
             </p>
           </div>
         </section>

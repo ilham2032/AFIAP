@@ -29,8 +29,14 @@ db.exec(`
     surname TEXT NOT NULL,
     email TEXT NOT NULL,
     company_name TEXT NOT NULL,
+    support_details TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
 `)
+
+const partnerApplicationColumns = db.pragma('table_info(partner_applications)')
+if (!partnerApplicationColumns.some(({ name }) => name === 'support_details')) {
+  db.exec("ALTER TABLE partner_applications ADD COLUMN support_details TEXT NOT NULL DEFAULT ''")
+}
 
 export default db

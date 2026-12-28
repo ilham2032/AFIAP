@@ -17,7 +17,6 @@ import ServiceDetail from './pages/ServiceDetail'
 import NotFound from './pages/NotFound'
 import { useTheme } from './hooks/useTheme'
 import News from './pages/News'
-import Join from './pages/Join'
 
 const App = () => {
   const { theme } = useTheme()
@@ -35,7 +34,6 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/join" element={<Join />} />
           <Route path="/news" element={<News />} />
           <Route path="/news/:slug" element={<News />} />
           <Route path="/faq" element={<FAQ />} />

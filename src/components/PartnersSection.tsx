@@ -1,15 +1,18 @@
 import { Link } from 'react-router'
 import { partnerLogos } from '../data/site'
+import { useLanguage } from '../hooks/useLanguage'
 
 const PartnersSection = () => {
+  const { t } = useLanguage()
+
   return (
     <section className="border-t border-blue-100 bg-white px-5 py-16 lg:px-6 lg:py-20">
       <div className="mx-auto max-w-[1170px]">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Partners</p>
-          <h2 className="mt-3 text-3xl font-bold text-[#0a1628] sm:text-4xl">Our partners</h2>
+          <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{t('Partners')}</p>
+          <h2 className="mt-3 text-3xl font-bold text-[#0a1628] sm:text-4xl">{t('Our partners')}</h2>
           <p className="mx-auto mt-4 max-w-xl text-slate-600">
-            AFIAP collaborates with leading institutions and organizations across Azerbaijan.
+            {t('AFIAP collaborates with leading institutions and organizations across Azerbaijan.')}
           </p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -28,10 +31,10 @@ const PartnersSection = () => {
         </div>
         <div className="mt-12 text-center">
           <Link to="/become-a-partner" className="btn-primary">
-            Become a Partner
+            {t('Become a Partner')}
           </Link>
           <p className="mx-auto mt-4 max-w-md text-sm text-slate-600">
-            Register your organization and join our growing partner network.
+            {t('Register your organization and join our growing partner network.')}
           </p>
         </div>
       </div>

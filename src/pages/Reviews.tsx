@@ -1,7 +1,10 @@
 import PageHeader from '../components/PageHeader'
 import { reviews } from '../data/site'
+import { useLanguage } from '../hooks/useLanguage'
 
 const Reviews = () => {
+  const { t } = useLanguage()
+
   return (
     <>
       <PageHeader
@@ -16,7 +19,7 @@ const Reviews = () => {
                 <span key={i}>★</span>
               ))}
             </div>
-            <p className="mt-3 text-blue-800">&ldquo;{review.text}&rdquo;</p>
+            <p className="mt-3 text-blue-800">&ldquo;{t(review.text)}&rdquo;</p>
             <p className="mt-4 text-sm font-medium text-blue-700">— {review.author}</p>
           </article>
         ))}

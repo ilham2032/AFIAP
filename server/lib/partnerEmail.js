@@ -1,20 +1,45 @@
 const PARTNER_EMAIL = process.env.PARTNER_EMAIL_TO || 'firstitassistance@gmail.com'
 
 const isSuccess = (value) => value === true || value === 'true'
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character])
 
 export const sendPartnerApplicationEmail = async ({
   name,
   surname,
   email,
   companyName,
+  supportDetails,
 }) => {
   const fullName = `${name} ${surname}`
   const submittedAt = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Baku' })
 
-  const smtpResult = await sendViaSmtp({ fullName, name, surname, email, companyName, submittedAt })
+  const smtpResult = await sendViaSmtp({
+    fullName,
+    name,
+    surname,
+    email,
+    companyName,
+    supportDetails,
+    submittedAt,
+  })
   if (smtpResult) return smtpResult
 
-  const web3Result = await sendViaWeb3Forms({ fullName, name, surname, email, companyName, submittedAt })
+  const web3Result = await sendViaWeb3Forms({
+    fullName,
+    name,
+    surname,
+    email,
+    companyName,
+    supportDetails,
+    submittedAt,
+  })
   if (web3Result) return web3Result
 
   const formSubmitResult = await sendViaFormSubmit({
@@ -23,6 +48,7 @@ export const sendPartnerApplicationEmail = async ({
     surname,
     email,
     companyName,
+    supportDetails,
     submittedAt,
   })
   if (formSubmitResult) return formSubmitResult
@@ -30,7 +56,15 @@ export const sendPartnerApplicationEmail = async ({
   return { emailSent: false }
 }
 
-const sendViaSmtp = async ({ fullName, name, surname, email, companyName, submittedAt }) => {
+const sendViaSmtp = async ({
+  fullName,
+  name,
+  surname,
+  email,
+  companyName,
+  supportDetails,
+  submittedAt,
+}) => {
   const user = process.env.SMTP_USER
   const pass = process.env.SMTP_PASS
   if (!user || !pass) return null
@@ -49,17 +83,26 @@ const sendViaSmtp = async ({ fullName, name, surname, email, companyName, submit
     `Name: ${fullName}`,
     `Email: ${email}`,
     `Company: ${companyName}`,
+    '',
+    'How the organization can support AFIAP:',
+    supportDetails,
     `Submitted: ${submittedAt} (Baku time)`,
   ].join('\n')
+  const safeFullName = escapeHtml(fullName)
+  const safeEmail = escapeHtml(email)
+  const safeCompanyName = escapeHtml(companyName)
+  const safeSupportDetails = escapeHtml(supportDetails).replace(/\r?\n/g, '<br>')
+  const safeSubmittedAt = escapeHtml(`${submittedAt} (Baku time)`)
 
   const html = `
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#0a1628;max-width:560px">
       <h2 style="margin:0 0 16px;color:#1e40af">New AFIAP partner application</h2>
       <table style="width:100%;border-collapse:collapse">
-        <tr><td style="padding:8px 0;font-weight:600;width:120px">Name</td><td>${fullName}</td></tr>
-        <tr><td style="padding:8px 0;font-weight:600">Email</td><td><a href="mailto:${email}">${email}</a></td></tr>
-        <tr><td style="padding:8px 0;font-weight:600">Company</td><td>${companyName}</td></tr>
-        <tr><td style="padding:8px 0;font-weight:600">Submitted</td><td>${submittedAt} (Baku time)</td></tr>
+        <tr><td style="padding:8px 0;font-weight:600;width:120px">Name</td><td>${safeFullName}</td></tr>
+        <tr><td style="padding:8px 0;font-weight:600">Email</td><td><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
+        <tr><td style="padding:8px 0;font-weight:600">Company</td><td>${safeCompanyName}</td></tr>
+        <tr><td style="padding:8px 0;font-weight:600;vertical-align:top">How they can support AFIAP</td><td>${safeSupportDetails}</td></tr>
+        <tr><td style="padding:8px 0;font-weight:600">Submitted</td><td>${safeSubmittedAt}</td></tr>
       </table>
     </div>
   `
@@ -80,7 +123,15 @@ const sendViaSmtp = async ({ fullName, name, surname, email, companyName, submit
   }
 }
 
-const sendViaWeb3Forms = async ({ fullName, name, surname, email, companyName, submittedAt }) => {
+const sendViaWeb3Forms = async ({
+  fullName,
+  name,
+  surname,
+  email,
+  companyName,
+  supportDetails,
+  submittedAt,
+}) => {
   const accessKey = process.env.WEB3FORMS_ACCESS_KEY
   if (!accessKey) return null
 
@@ -95,12 +146,16 @@ const sendViaWeb3Forms = async ({ fullName, name, surname, email, companyName, s
         name: fullName,
         email,
         company: companyName,
+        supportDetails,
         message: [
           'New AFIAP partner application',
           '',
           `Name: ${fullName}`,
           `Email: ${email}`,
           `Company: ${companyName}`,
+          '',
+          'How the organization can support AFIAP:',
+          supportDetails,
           `Submitted: ${submittedAt} (Baku time)`,
         ].join('\n'),
       }),
@@ -119,7 +174,14 @@ const sendViaWeb3Forms = async ({ fullName, name, surname, email, companyName, s
   }
 }
 
-const sendViaFormSubmit = async ({ fullName, name, surname, email, companyName }) => {
+const sendViaFormSubmit = async ({
+  fullName,
+  name,
+  surname,
+  email,
+  companyName,
+  supportDetails,
+}) => {
   const siteOrigin = process.env.SITE_ORIGIN || 'http://localhost:5173'
   const sitePath = process.env.SITE_PARTNER_PATH || '/become-a-partner'
 
@@ -143,6 +205,7 @@ const sendViaFormSubmit = async ({ fullName, name, surname, email, companyName }
           Email: email,
           'Company name': companyName,
           'Full name': fullName,
+          'How the organization can support AFIAP': supportDetails,
         }),
       },
     )

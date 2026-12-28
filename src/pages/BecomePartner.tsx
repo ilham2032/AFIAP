@@ -3,12 +3,15 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router'
 import { inputClass, labelClass } from '../lib/form'
 import { submitPartnerApplication } from '../lib/partners'
+import { useLanguage } from '../hooks/useLanguage'
 
 const BecomePartner = () => {
+  const { t } = useLanguage()
   const [name, setName] = useState('')
   const [surname, setSurname] = useState('')
   const [email, setEmail] = useState('')
   const [companyName, setCompanyName] = useState('')
+  const [supportDetails, setSupportDetails] = useState('')
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -19,7 +22,7 @@ const BecomePartner = () => {
     setIsSubmitting(true)
 
     try {
-      await submitPartnerApplication({ name, surname, email, companyName })
+      await submitPartnerApplication({ name, surname, email, companyName, supportDetails })
       setSubmitted(true)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to submit your application.')
@@ -33,13 +36,12 @@ const BecomePartner = () => {
       <section className="bg-[#0a1628]">
         <div className="mx-auto max-w-[1170px] px-5 py-14 lg:px-6 lg:py-16">
           <Link to="/" className="text-sm font-semibold text-blue-300 hover:text-white hover:underline">
-            ← Back to home
+            ← {t('Back to home')}
           </Link>
-          <p className="mt-6 text-xs font-bold uppercase tracking-widest text-blue-400">Partnership</p>
-          <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">Become a partner</h1>
+          <p className="mt-6 text-xs font-bold uppercase tracking-widest text-blue-400">{t('Partnership')}</p>
+          <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">{t('Become a partner')}</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-blue-200">
-            Join AFIAP&apos;s partner network and collaborate with Azerbaijan&apos;s first IT assistance platform.
-            Submit your details and our team will review your application.
+            {t('Join AFIAP\'s partner network and collaborate with Azerbaijan\'s first IT assistance platform. Submit your details and our team will review your application.')}
           </p>
         </div>
       </section>
@@ -48,18 +50,17 @@ const BecomePartner = () => {
         <div className="mx-auto grid max-w-[1170px] gap-12 lg:grid-cols-5 lg:gap-16">
           <div className="space-y-6 lg:col-span-2">
             <div>
-              <h2 className="text-xl font-bold text-[#0a1628]">Why partner with AFIAP?</h2>
+              <h2 className="text-xl font-bold text-[#0a1628]">{t('Why partner with AFIAP?')}</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                We work with institutions, technology providers, and organizations that share our mission
-                to strengthen IT education and services across Azerbaijan.
+                {t('We work with institutions, technology providers, and organizations that share our mission to strengthen IT education and services across Azerbaijan.')}
               </p>
             </div>
 
             <ul className="space-y-3">
               {[
-                'Reach students, businesses, and institutions through our platform',
-                'Collaborate on education, innovation, and technology projects',
-                'Gain visibility alongside established AFIAP partners',
+                t('Reach students, businesses, and institutions through our platform'),
+                t('Collaborate on education, innovation, and technology projects'),
+                t('Gain visibility alongside established AFIAP partners'),
               ].map((point) => (
                 <li
                   key={point}
@@ -72,9 +73,9 @@ const BecomePartner = () => {
             </ul>
 
             <p className="text-sm text-slate-600">
-              Questions before applying?{' '}
+              {t('Questions before applying?')}{' '}
               <Link to="/contact" className="font-semibold text-blue-800 hover:underline">
-                Contact our team
+                {t('Contact our team')}
               </Link>
             </p>
           </div>
@@ -82,15 +83,15 @@ const BecomePartner = () => {
           <div className="lg:col-span-3">
             {submitted ? (
               <div className="rounded-2xl border border-blue-100 bg-[#f4f7fc] p-10 text-center">
-                <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Application received</p>
-                <h2 className="mt-3 text-2xl font-bold text-[#0a1628]">Thank you for your interest</h2>
+                <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{t('Application received')}</p>
+                <h2 className="mt-3 text-2xl font-bold text-[#0a1628]">{t('Thank you for your interest')}</h2>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
-                  We have received your partner application for <strong>{companyName}</strong>.
-                  Our team will review your details and contact you at <strong>{email}</strong>.
+                  {t('We have received your partner application for')} <strong>{companyName}</strong>.
+                  {t('Our team will review your details and contact you at')} <strong>{email}</strong>.
                 </p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                   <Link to="/" className="btn-primary">
-                    Back to home
+                    {t('Back to home')}
                   </Link>
                   <button
                     type="button"
@@ -100,10 +101,11 @@ const BecomePartner = () => {
                       setSurname('')
                       setEmail('')
                       setCompanyName('')
+                      setSupportDetails('')
                     }}
                     className="btn-outline"
                   >
-                    Submit another application
+                    {t('Submit another application')}
                   </button>
                 </div>
               </div>
@@ -112,9 +114,9 @@ const BecomePartner = () => {
                 onSubmit={handleSubmit}
                 className="rounded-2xl border border-blue-100 bg-white p-8 shadow-sm lg:p-10"
               >
-                <h2 className="text-xl font-bold text-[#0a1628]">Partner registration</h2>
+                <h2 className="text-xl font-bold text-[#0a1628]">{t('Partner registration')}</h2>
                 <p className="mt-2 text-sm text-slate-600">
-                  Fill in your details below. All fields are required.
+                  {t('Fill in your details below. All fields are required.')}
                 </p>
 
                 {error && (
@@ -126,7 +128,7 @@ const BecomePartner = () => {
                 <div className="mt-8 grid gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="partner-name" className={labelClass}>
-                      Name
+                      {t('Name')}
                     </label>
                     <input
                       id="partner-name"
@@ -138,13 +140,13 @@ const BecomePartner = () => {
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       className={inputClass}
-                      placeholder="Your first name"
+                      placeholder={t('Your first name')}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="partner-surname" className={labelClass}>
-                      Surname
+                      {t('Surname')}
                     </label>
                     <input
                       id="partner-surname"
@@ -156,14 +158,14 @@ const BecomePartner = () => {
                       value={surname}
                       onChange={(event) => setSurname(event.target.value)}
                       className={inputClass}
-                      placeholder="Your surname"
+                      placeholder={t('Your surname')}
                     />
                   </div>
                 </div>
 
                 <div className="mt-5">
                   <label htmlFor="partner-email" className={labelClass}>
-                    Email
+                    {t('Email')}
                   </label>
                   <input
                     id="partner-email"
@@ -174,13 +176,13 @@ const BecomePartner = () => {
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     className={inputClass}
-                    placeholder="you@company.com"
+                    placeholder={t('you@company.com')}
                   />
                 </div>
 
                 <div className="mt-5">
                   <label htmlFor="partner-company" className={labelClass}>
-                    Company name
+                    {t('Company name')}
                   </label>
                   <input
                     id="partner-company"
@@ -192,7 +194,29 @@ const BecomePartner = () => {
                     value={companyName}
                     onChange={(event) => setCompanyName(event.target.value)}
                     className={inputClass}
-                    placeholder="Your organization"
+                    placeholder={t('Your organization')}
+                  />
+                </div>
+
+                <div className="mt-5">
+                  <label htmlFor="partner-support-details" className={labelClass}>
+                    {t('How can your organization support AFIAP?')}
+                  </label>
+                  <p id="partner-support-help" className="mt-1 text-sm leading-6 text-slate-600">
+                    {t('Tell us what your organization could contribute as an AFIAP partner.')}
+                  </p>
+                  <textarea
+                    id="partner-support-details"
+                    name="supportDetails"
+                    required
+                    minLength={10}
+                    maxLength={2000}
+                    rows={5}
+                    value={supportDetails}
+                    onChange={(event) => setSupportDetails(event.target.value)}
+                    className={inputClass}
+                    placeholder={t('Describe the resources, expertise, or activities your organization can offer...')}
+                    aria-describedby="partner-support-help"
                   />
                 </div>
 

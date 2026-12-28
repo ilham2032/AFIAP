@@ -1,8 +1,23 @@
 import { Link, useParams } from 'react-router'
 import iwiseCertificate from '../assets/iwise-representative-certificate.png'
 import NotFound from './NotFound'
+import { useLanguage } from '../hooks/useLanguage'
 
 const articles = [
+  {
+    slug: 'iwise-2027-london-registration-open',
+    category: 'iWISE Olympiad',
+    date: 'Registration open',
+    title: 'REGISTRATION FOR iWISE 2027 London is OPEN!',
+    excerpt:
+      'Registration is now open for iWISE 2027 in London. Students and young participants can register and take part with the support of AFIAP.',
+    image: null,
+    paragraphs: [
+      'Registration for iWISE 2027 London is now open. The international iWISE programme offers young participants an opportunity to showcase their knowledge, exchange ideas, and compete in a global academic environment.',
+      'As iWISE’s Official Representative in Azerbaijan, AFIAP is supporting participants who wish to register and attend iWISE 2027 in London. Students and families are invited to contact AFIAP for registration guidance and additional participation information.',
+      'Further updates regarding the programme, participation requirements, and the next steps will be shared through AFIAP’s official communication channels as they become available.',
+    ],
+  },
   {
     slug: 'afiap-iwise-official-representative',
     category: 'Partnership',
@@ -35,6 +50,7 @@ const articles = [
 ] as const
 
 const News = () => {
+  const { t } = useLanguage()
   const { slug } = useParams()
   const article = slug ? articles.find((item) => item.slug === slug) : undefined
 
@@ -49,16 +65,16 @@ const News = () => {
               to="/news"
               className="inline-flex items-center gap-2 text-sm font-bold text-blue-800 transition hover:text-blue-950"
             >
-              <span aria-hidden="true">←</span> All news
+              <span aria-hidden="true">←</span> {t('All news')}
             </Link>
             <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">
-              {article.category}
+              {t(article.category)}
             </p>
             <h1 className="font-display mt-3 text-3xl leading-tight tracking-tight text-[#0a1628] sm:text-4xl lg:text-5xl">
-              {article.title}
+              {t(article.title)}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              {article.excerpt}
+              {t(article.excerpt)}
             </p>
             <p className="mt-4 text-sm font-semibold text-slate-500">{article.date}</p>
           </div>
@@ -70,18 +86,18 @@ const News = () => {
               <figure className="mb-8 overflow-hidden rounded-2xl border border-blue-100 bg-white p-2 sm:p-3">
                 <img
                   src={article.image}
-                  alt="Certificate appointing AFIAP as iWISE representative in Azerbaijan from September 2026 to September 2027"
+                  alt={t('Certificate appointing AFIAP as iWISE representative in Azerbaijan from September 2026 to September 2027')}
                   className="h-auto w-full rounded-xl object-contain"
                 />
                 <figcaption className="px-3 py-3 text-xs leading-5 text-slate-500 sm:px-4">
-                  iWISE certificate of representative appointing AFIAP for the 2026–2027 season.
+                  {t('iWISE certificate of representative appointing AFIAP for the 2026–2027 season.')}
                 </figcaption>
               </figure>
             )}
             <div className="space-y-6">
               {article.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="text-base leading-8 text-slate-700">
-                  {paragraph}
+                  {t(paragraph)}
                 </p>
               ))}
             </div>
@@ -90,7 +106,7 @@ const News = () => {
                 to="/contact"
                 className="inline-flex items-center gap-2 text-sm font-bold text-blue-800 transition hover:text-blue-950"
               >
-                Get in touch with AFIAP <span aria-hidden="true">→</span>
+                {t('Get in touch with AFIAP')} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
@@ -104,13 +120,13 @@ const News = () => {
       <section className="border-b border-blue-100 bg-[#f4f7fc]">
         <div className="mx-auto grid max-w-[1170px] gap-4 px-5 py-10 sm:py-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-12 lg:px-6 lg:py-16">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Updates</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">{t('Updates')}</p>
             <h1 className="font-display mt-3 text-4xl leading-tight tracking-tight text-[#0a1628] sm:text-5xl">
-              News
+              {t('News')}
             </h1>
           </div>
           <p className="max-w-2xl border-l-2 border-blue-700 pl-4 text-base leading-7 text-slate-600 sm:pl-6 sm:text-lg sm:leading-8">
-            News and stories from AFIAP — our work, our mission, and the technology shaping what comes next.
+            {t('News and stories from AFIAP — our work, our mission, and the technology shaping what comes next.')}
           </p>
         </div>
       </section>
@@ -119,10 +135,10 @@ const News = () => {
         <div className="mx-auto max-w-[1170px]">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Latest updates</p>
-              <h2 className="mt-2 text-2xl font-bold text-[#0a1628] sm:text-3xl">Stories from AFIAP</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">{t('Latest updates')}</p>
+              <h2 className="mt-2 text-2xl font-bold text-[#0a1628] sm:text-3xl">{t('Stories from AFIAP')}</h2>
             </div>
-            <p className="text-sm font-medium text-slate-500">{articles.length} stories</p>
+            <p className="text-sm font-medium text-slate-500">{articles.length} {t('stories')}</p>
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             {articles.map((item) => (
@@ -146,7 +162,7 @@ const News = () => {
                     <div className="relative">
                       <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-300">AFIAP</p>
                       <p className="mt-2 max-w-xs text-2xl font-bold leading-tight text-white sm:text-3xl">
-                        Technology access for a new generation.
+                        {t('Technology access for a new generation.')}
                       </p>
                     </div>
                   </div>
@@ -154,16 +170,16 @@ const News = () => {
                 <div className="flex flex-1 flex-col items-start p-4 sm:p-5">
                   <div className="flex w-full flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-                      {item.category}
+                      {t(item.category)}
                     </p>
                     <p className="text-xs font-medium text-slate-500">{item.date}</p>
                   </div>
                   <h3 className="mt-2 text-base font-bold leading-snug text-[#0a1628] transition-colors group-hover:text-blue-800 sm:text-lg">
-                    {item.title}
+                    {t(item.title)}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{item.excerpt}</p>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{t(item.excerpt)}</p>
                   <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-blue-800">
-                    Read the full story
+                    {t('Read the full story')}
                     <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                   </span>
                 </div>

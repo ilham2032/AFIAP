@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router'
 import { contactInfo } from '../data/site'
+import { useLanguage } from '../hooks/useLanguage'
 
 const inputClass =
   'mt-1.5 w-full rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-slate-800 outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-800/10'
@@ -50,6 +51,7 @@ const contactPeople = [
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false)
+  const { t } = useLanguage()
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -63,13 +65,13 @@ const Contact = () => {
         <div className="relative mx-auto max-w-[1170px] px-5 py-10 sm:py-12 lg:px-6 lg:py-14">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-300">
-              Get in touch
+              {t('Get in touch')}
             </p>
             <h1 className="font-display mt-2 text-3xl leading-tight tracking-tight text-white sm:text-4xl">
-              Contact AFIAP
+              {t('Contact AFIAP')}
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100/80 sm:text-base">
-              Have a question or project in mind? Send us a message and we&apos;ll respond within one business day.
+              {t('Have a question or project in mind? Send us a message and we’ll respond within one business day.')}
             </p>
           </div>
         </div>
@@ -79,15 +81,15 @@ const Contact = () => {
         <div className="mx-auto grid max-w-[1170px] gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-10">
           <aside className="min-w-0 space-y-6">
             <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-7">
-              <h2 className="text-xl font-bold text-[#0a1628]">Contact information</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{contactInfo.responseTime}</p>
+              <h2 className="text-xl font-bold text-[#0a1628]">{t('Contact information')}</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{t(contactInfo.responseTime)}</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {contactItems.map((item) => (
                   <div
                     key={item.label}
                     className="min-w-0 rounded-xl bg-[#f4f7fc] px-4 py-4 transition-colors hover:bg-blue-50/80 sm:px-5"
                   >
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-blue-700">{item.label}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-blue-700">{t(item.label)}</p>
                     {item.href ? (
                       <a
                         href={item.href}
@@ -96,16 +98,16 @@ const Contact = () => {
                         {item.value}
                       </a>
                     ) : (
-                      <p className="mt-1.5 break-words text-sm font-semibold leading-6 text-[#0a1628]">{item.value}</p>
+                      <p className="mt-1.5 break-words text-sm font-semibold leading-6 text-[#0a1628]">{item.label === 'Location' || item.label === 'Working hours' ? t(item.value) : item.value}</p>
                     )}
                   </div>
                 ))}
               </div>
               <div className="mt-5 rounded-xl border border-blue-100 px-4 py-4 sm:px-5">
                 <p className="text-sm leading-6 text-slate-600">
-                  Prefer reading first?{' '}
+                  {t('Prefer reading first?')}{' '}
                   <Link to="/faq" className="font-semibold text-blue-800 hover:underline">
-                    Visit our FAQ
+                    {t('Visit our FAQ')}
                   </Link>
                 </p>
               </div>
@@ -115,17 +117,17 @@ const Contact = () => {
           <div className="min-w-0">
             {submitted ? (
               <div className="rounded-2xl border border-blue-100 bg-white p-6 text-center shadow-sm sm:p-10">
-                <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Message sent</p>
-                <h2 className="mt-3 text-xl font-bold text-[#0a1628] sm:text-2xl">Thank you for reaching out</h2>
+                <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{t('Message sent')}</p>
+                <h2 className="mt-3 text-xl font-bold text-[#0a1628] sm:text-2xl">{t('Thank you for reaching out')}</h2>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
-                  We have received your message and will respond as soon as possible.
+                  {t('We have received your message and will respond as soon as possible.')}
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
                   className="btn-primary mt-8 w-full sm:w-auto"
                 >
-                  Send another message
+                  {t('Send another message')}
                 </button>
               </div>
             ) : (
@@ -133,15 +135,15 @@ const Contact = () => {
                 onSubmit={handleSubmit}
                 className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-8 lg:p-10"
               >
-                <h2 className="text-xl font-bold text-[#0a1628] sm:text-2xl">Send us a message</h2>
+                <h2 className="text-xl font-bold text-[#0a1628] sm:text-2xl">{t('Send us a message')}</h2>
                 <p className="mt-2 text-sm text-slate-600">
-                  Fill in the form below and we will get back to you shortly.
+                  {t('Fill in the form below and we will get back to you shortly.')}
                 </p>
 
                 <div className="mt-7 grid min-w-0 gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-slate-700">
-                      Full name
+                      {t('Full name')}
                     </label>
                     <input
                       id="name"
@@ -149,13 +151,13 @@ const Contact = () => {
                       type="text"
                       required
                       className={inputClass}
-                      placeholder="Your name"
+                      placeholder={t('Your name')}
                       autoComplete="name"
                     />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-semibold text-slate-700">
-                      Email
+                      {t('Email')}
                     </label>
                     <input
                       id="email"
@@ -163,7 +165,7 @@ const Contact = () => {
                       type="email"
                       required
                       className={inputClass}
-                      placeholder="you@company.com"
+                      placeholder={t('you@company.com')}
                       autoComplete="email"
                     />
                   </div>
@@ -171,7 +173,7 @@ const Contact = () => {
 
                 <div className="mt-5">
                   <label htmlFor="subject" className="block text-sm font-semibold text-slate-700">
-                    Subject
+                    {t('Subject')}
                   </label>
                   <input
                     id="subject"
@@ -179,13 +181,13 @@ const Contact = () => {
                     type="text"
                     required
                     className={inputClass}
-                    placeholder="How can we help?"
+                    placeholder={t('How can we help?')}
                   />
                 </div>
 
                 <div className="mt-5">
                   <label htmlFor="message" className="block text-sm font-semibold text-slate-700">
-                    Message
+                    {t('Message')}
                   </label>
                   <textarea
                     id="message"
@@ -193,12 +195,12 @@ const Contact = () => {
                     rows={6}
                     required
                     className={`${inputClass} min-h-36 resize-y`}
-                    placeholder="Tell us about your project or question..."
+                    placeholder={t('Tell us about your project or question...')}
                   />
                 </div>
 
                 <button type="submit" className="btn-primary mt-7 w-full sm:w-auto">
-                  Send message
+                  {t('Send message')}
                 </button>
               </form>
             )}
@@ -206,16 +208,16 @@ const Contact = () => {
         </div>
 
         <div className="mx-auto mt-16 max-w-[1170px] border-t border-slate-200 pt-12 lg:mt-20">
-          <h2 className="text-2xl font-bold text-[#0a1628]">Contact our team</h2>
+          <h2 className="text-2xl font-bold text-[#0a1628]">{t('Contact our team')}</h2>
           <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] border-collapse text-left">
                 <thead className="bg-[#f4f7fc]">
                   <tr className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                    <th scope="col" className="px-6 py-4">Name</th>
-                    <th scope="col" className="px-6 py-4">Position</th>
-                    <th scope="col" className="px-6 py-4">Email</th>
-                    <th scope="col" className="px-6 py-4">Accepting</th>
+                    <th scope="col" className="px-6 py-4">{t('Name')}</th>
+                    <th scope="col" className="px-6 py-4">{t('Position')}</th>
+                    <th scope="col" className="px-6 py-4">{t('Email')}</th>
+                    <th scope="col" className="px-6 py-4">{t('Accepting')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 bg-white">
@@ -224,7 +226,7 @@ const Contact = () => {
                       <th scope="row" className="whitespace-nowrap px-6 py-5 font-bold text-[#0a1628]">
                         {person.name}
                       </th>
-                      <td className="whitespace-nowrap px-6 py-5">{person.position}</td>
+                      <td className="whitespace-nowrap px-6 py-5">{t(person.position)}</td>
                       <td className="px-6 py-5">
                         <a
                           href={`mailto:${person.email}`}
@@ -234,7 +236,7 @@ const Contact = () => {
                         </a>
                       </td>
                       <td className="whitespace-nowrap px-6 py-5 font-medium text-[#0a1628]">
-                        {person.accepting.join(' and ')}
+                        {person.accepting.map((day) => t(day)).join(` ${t('and')} `)}
                       </td>
                     </tr>
                   ))}

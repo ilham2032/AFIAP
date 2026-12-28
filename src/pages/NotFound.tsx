@@ -1,7 +1,10 @@
 import { Link } from 'react-router'
 import PageHeader from '../components/PageHeader'
+import { useLanguage } from '../hooks/useLanguage'
 
 const NotFound = () => {
+  const { t } = useLanguage()
+
   return (
     <>
       <PageHeader
@@ -13,7 +16,7 @@ const NotFound = () => {
           to="/"
           className="inline-flex items-center justify-center rounded-full bg-blue-600 px-8 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
         >
-          Back to Home
+          {t('Back to home')}
         </Link>
       </section>
     </>

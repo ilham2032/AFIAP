@@ -3,6 +3,7 @@ export type PartnerApplicationPayload = {
   surname: string
   email: string
   companyName: string
+  supportDetails: string
 }
 
 export type PartnerApplicationResponse = {
@@ -46,12 +47,16 @@ const submitViaWeb3Forms = async (
       name: `${payload.name} ${payload.surname}`,
       email: payload.email,
       company: payload.companyName,
+      supportDetails: payload.supportDetails,
       message: [
         'New AFIAP partner application',
         '',
         `Name: ${payload.name} ${payload.surname}`,
         `Email: ${payload.email}`,
         `Company: ${payload.companyName}`,
+        '',
+        'How the organization can support AFIAP:',
+        payload.supportDetails,
       ].join('\n'),
     }),
   })
@@ -85,6 +90,7 @@ const submitViaFormSubmit = async (
       Surname: payload.surname,
       Email: payload.email,
       'Company name': payload.companyName,
+      'How the organization can support AFIAP': payload.supportDetails,
     }),
   })
 
@@ -123,7 +129,7 @@ const submitViaApi = async (
 }
 
 const isValidationError = (message: string) =>
-  message.includes('Please enter') || message.includes('valid email')
+  message.startsWith('Please ') || message.includes('valid email')
 
 const sendEmailFromClient = async (
   payload: PartnerApplicationPayload,

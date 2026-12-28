@@ -7,6 +7,14 @@ const router = express.Router()
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const normalizeText = (value) => value.trim().replace(/\s+/g, ' ')
+const normalizeMultilineText = (value) =>
+  value
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((line) => line.trim().replace(/[ \t]+/g, ' '))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 
 router.post('/apply', async (req, res) => {
   try {
@@ -14,6 +22,7 @@ router.post('/apply', async (req, res) => {
     const surname = normalizeText(String(req.body?.surname ?? ''))
     const email = normalizeText(String(req.body?.email ?? '')).toLowerCase()
     const companyName = normalizeText(String(req.body?.companyName ?? ''))
+    const supportDetails = normalizeMultilineText(String(req.body?.supportDetails ?? ''))
 
     if (name.length < 2) {
       return res.status(400).json({ message: 'Please enter your name.' })
@@ -31,13 +40,29 @@ router.post('/apply', async (req, res) => {
       return res.status(400).json({ message: 'Please enter your company name.' })
     }
 
+    if (supportDetails.length < 10) {
+      return res.status(400).json({
+        message: 'Please describe how your organization can support AFIAP (at least 10 characters).',
+      })
+    }
+
+    if (supportDetails.length > 2000) {
+      return res.status(400).json({ message: 'Please keep your response under 2,000 characters.' })
+    }
+
     const insert = db.prepare(`
-      INSERT INTO partner_applications (name, surname, email, company_name)
-      VALUES (?, ?, ?, ?)
+      INSERT INTO partner_applications (name, surname, email, company_name, support_details)
+      VALUES (?, ?, ?, ?, ?)
     `)
 
-    const result = insert.run(name, surname, email, companyName)
-    const emailResult = await sendPartnerApplicationEmail({ name, surname, email, companyName })
+    const result = insert.run(name, surname, email, companyName, supportDetails)
+    const emailResult = await sendPartnerApplicationEmail({
+      name,
+      surname,
+      email,
+      companyName,
+      supportDetails,
+    })
 
     if (!emailResult.emailSent) {
       console.warn(

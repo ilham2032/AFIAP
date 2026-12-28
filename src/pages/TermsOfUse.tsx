@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { contactInfo } from '../data/site'
+import { useLanguage } from '../hooks/useLanguage'
 
 type LegalSection = {
   title: string
@@ -104,16 +105,18 @@ const sections: LegalSection[] = [
 ]
 
 const TermsOfUse = () => {
+  const { t } = useLanguage()
+
   return (
     <>
       <section className="bg-[#0a1628]">
         <div className="mx-auto max-w-[1170px] px-5 py-14 lg:px-6 lg:py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-400">Legal</p>
-          <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">Terms of Use</h1>
+          <p className="text-xs font-bold uppercase tracking-widest text-blue-400">{t('Legal')}</p>
+          <h1 className="font-display mt-3 text-4xl text-white sm:text-5xl">{t('Terms of Use')}</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-blue-200">
-            Rules and conditions for using the AFIAP website and services.
+            {t('Rules and conditions for using the AFIAP website and services.')}
           </p>
-          <p className="mt-3 text-sm text-blue-300">Effective date: August 31, 2026</p>
+          <p className="mt-3 text-sm text-blue-300">{t('Effective date: August 31, 2026')}</p>
         </div>
       </section>
 
@@ -122,10 +125,15 @@ const TermsOfUse = () => {
           <div className="space-y-10">
             {sections.map((section) => (
               <article key={section.title}>
-                <h2 className="text-xl font-bold text-[#0a1628]">{section.title}</h2>
+                <h2 className="text-xl font-bold text-[#0a1628]">{t(section.title)}</h2>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 48)} className="mt-4 text-sm leading-7 text-slate-600">
-                    {paragraph}
+                    {section.title === 'Contact' ? (
+                      <>
+                        {t('For questions about these Terms, contact us at')} {contactInfo.email}, {t('call')}{' '}
+                        {contactInfo.phone}, {t('or visit us in')} {t(contactInfo.location)}.
+                      </>
+                    ) : t(paragraph)}
                   </p>
                 ))}
                 {section.bullets && (
@@ -133,7 +141,7 @@ const TermsOfUse = () => {
                     {section.bullets.map((item) => (
                       <li key={item} className="flex gap-3 text-sm leading-7 text-slate-600">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700" />
-                        <span>{item}</span>
+                        <span>{t(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -143,15 +151,15 @@ const TermsOfUse = () => {
           </div>
 
           <div className="mt-12 rounded-xl border border-blue-100 bg-[#f4f7fc] p-6">
-            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Related</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{t('Related')}</p>
             <p className="mt-2 text-sm text-slate-600">
-              Please also read our{' '}
+              {t('Please also read our')}{' '}
               <Link to="/privacy-policy" className="font-semibold text-blue-800 hover:underline">
-                Privacy Policy
+                {t('Privacy Policy')}
               </Link>
-              . Questions?{' '}
+              . {t('Questions?')}{' '}
               <Link to="/contact" className="font-semibold text-blue-800 hover:underline">
-                Contact us
+                {t('Contact us')}
               </Link>
               .
             </p>

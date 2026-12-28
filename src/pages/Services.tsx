@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { services, servicesIntro } from '../data/site'
+import { useLanguage } from '../hooks/useLanguage'
 
 const processSteps = [
   {
@@ -25,18 +26,20 @@ const serviceSymbols = [
 ]
 
 const Services = () => {
+  const { t } = useLanguage()
+
   return (
     <>
       <section className="border-b border-blue-100 bg-[#f4f7fc]">
         <div className="mx-auto grid max-w-[1170px] gap-5 px-5 py-10 sm:py-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-12 lg:px-6 lg:py-16">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">What we do</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">{t('What we do')}</p>
             <h1 className="font-display mt-3 text-4xl leading-tight tracking-tight text-[#0a1628] sm:text-5xl">
-              Our services
+              {t('Our services')}
             </h1>
           </div>
           <p className="max-w-2xl border-l-2 border-blue-700 pl-4 text-base leading-7 text-slate-600 sm:pl-6 sm:text-lg sm:leading-8">
-            {servicesIntro}
+            {t(servicesIntro)}
           </p>
         </div>
       </section>
@@ -45,13 +48,13 @@ const Services = () => {
         <div className="mx-auto max-w-[1170px]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Capabilities</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">{t('Capabilities')}</p>
               <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#0a1628] sm:text-4xl">
-                The right expertise for your next step.
+                {t('The right expertise for your next step.')}
               </h2>
             </div>
             <p className="max-w-md text-sm leading-6 text-slate-600 sm:text-right">
-              Explore our services to see how we can help turn your goals into practical solutions.
+              {t('Explore our services to see how we can help turn your goals into practical solutions.')}
             </p>
           </div>
 
@@ -82,11 +85,11 @@ const Services = () => {
                   </span>
                 </div>
                 <h3 className="mt-6 text-lg font-bold text-[#0a1628] transition-colors group-hover:text-blue-800">
-                  {service.title}
+                  {t(service.title)}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{service.description}</p>
+                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{t(service.description)}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-800">
-                  Explore service
+                  {t('Explore service')}
                   <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                 </span>
               </Link>
@@ -98,22 +101,22 @@ const Services = () => {
       <section className="bg-[#f4f7fc] px-5 py-16 sm:py-20 lg:px-6 lg:py-24">
         <div className="mx-auto max-w-[1170px]">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">How we work</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">{t('How we work')}</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#0a1628] sm:text-4xl">
-              A clear path from idea to delivery.
+              {t('A clear path from idea to delivery.')}
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600">
-              A collaborative, straightforward process keeps every project focused on what matters.
+              {t('A collaborative, straightforward process keeps every project focused on what matters.')}
             </p>
           </div>
           <ol className="mt-9 grid gap-4 md:grid-cols-3">
             {processSteps.map((step, index) => (
               <li key={step.title} className="rounded-2xl border border-blue-100 bg-white p-6 sm:p-7">
                 <p className="font-display text-sm text-blue-700">
-                  STEP {String(index + 1).padStart(2, '0')}
+                  {t('STEP')} {String(index + 1).padStart(2, '0')}
                 </p>
-                <h3 className="mt-5 text-lg font-bold text-[#0a1628]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
+                <h3 className="mt-5 text-lg font-bold text-[#0a1628]">{t(step.title)}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{t(step.description)}</p>
               </li>
             ))}
           </ol>
@@ -123,20 +126,20 @@ const Services = () => {
       <section className="bg-[#08172d] px-5 py-14 sm:py-16 lg:px-6">
         <div className="mx-auto flex max-w-[1170px] flex-col gap-7 rounded-3xl border border-white/10 bg-gradient-to-br from-blue-900/40 to-transparent p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:p-11">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-300">Have a project in mind?</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-300">{t('Have a project in mind?')}</p>
             <h2 className="mt-3 text-2xl font-bold leading-tight text-white sm:text-3xl">
-              Let&apos;s find the right solution.
+              {t('Let’s find the right solution.')}
             </h2>
             <p className="mt-3 text-sm leading-6 text-blue-100/75 sm:text-base">
-              Tell us what you need, and our team will help you decide where to start.
+              {t('Tell us what you need, and our team will help you decide where to start.')}
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <Link to="/contact" className="btn-primary justify-center gap-2 !rounded-xl !px-6">
-              Talk to our team <span aria-hidden="true">→</span>
+              {t('Talk to our team')} <span aria-hidden="true">→</span>
             </Link>
             <Link to="/faq" className="btn-outline-light justify-center !rounded-xl !px-6">
-              View FAQ
+              {t('View FAQ')}
             </Link>
           </div>
         </div>
